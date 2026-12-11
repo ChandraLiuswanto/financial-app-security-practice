@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial App · practice copy</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Financial App <span class="tag">Practice copy</span></div>
+  <form class="search" id="lookup" role="search">
+    <label for="lookup-symbol" class="sr-only">Look up a symbol</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="lookup-symbol" name="symbol" placeholder="Look up a symbol, e.g. BBCA or XXXX" autocomplete="off">
+  </form>
+  <div class="account">
+    <button class="btn" id="open-sign-in" type="button">Sign in</button>
+    <div class="who" id="who" hidden>
+      <span class="avatar" aria-hidden="true"></span>
+      <span><b id="who-name"></b><small id="who-role"></small></span>
+      <button class="btn ghost" id="sign-out" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice" id="notice" role="alert" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18v.5"/></svg>
+  <div><b id="notice-title"></b><code id="notice-text"></code></div>
+  <button class="icon-btn" id="notice-close" type="button" aria-label="Close">×</button>
+</div>
+
+<main class="layout">
+  <aside class="panel market">
+    <div class="panel-head"><h2>Market</h2><span class="muted">IDX · sample data</span></div>
+    <ul class="rows" id="market"></ul>
+  </aside>
+
+  <section class="panel detail" aria-labelledby="d-symbol">
+    <div class="detail-head">
+      <div>
+        <div class="ticker-line"><span class="badge-logo" id="d-logo"></span><h1 id="d-symbol">—</h1><span class="muted" id="d-name"></span></div>
+        <div class="price-line"><span class="big" id="d-price">—</span><span class="chip" id="d-change"></span></div>
+        <div class="muted" id="d-hover">Last update —</div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn" id="d-watch" type="button" hidden>+ Watchlist</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 800 260" preserveAspectRatio="none" role="img" aria-label="Price chart"></svg>
+    </div>
+    <div class="ranges" id="ranges" role="group" aria-label="Chart range">
+      <button type="button" data-days="7">1W</button>
+      <button type="button" data-days="14">2W</button>
+      <button type="button" data-days="30" class="on">1M</button>
+    </div>
+  </section>
+
+  <section class="panel watch" data-signed-in hidden>
+    <div class="panel-head"><h2>My watchlist</h2>
+      <form id="watch-add" class="inline">
+        <label for="watch-symbol" class="sr-only">Symbol to add</label>
+        <input id="watch-symbol" name="symbol" placeholder="Add symbol" size="9">
+        <button class="btn small">Add</button>
+      </form>
+    </div>
+    <ul class="rows" id="watchlist"></ul>
+    <p class="empty" id="watch-empty">Nothing here yet. Add a symbol to follow it.</p>
+  </section>
+
+  <section class="panel report" data-signed-in hidden>
+    <div class="panel-head"><h2>Price report</h2></div>
+    <form id="report" class="fields">
+      <label>Symbol<input name="symbol" value="BBCA" size="6"></label>
+      <label>Start<input name="start" type="date" value="2026-06-10"></label>
+      <label>End<input name="end" type="date" value="2026-06-20"></label>
+      <button class="btn">Make report</button>
+    </form>
+    <div id="report-out"></div>
+  </section>
+
+  <section class="panel settings" data-signed-in data-admin hidden>
+    <div class="panel-head"><h2>Settings</h2><span class="pill-admin">Admin</span></div>
+    <form id="settings" class="fields">
+      <label>Refresh every (minutes)<input name="value" value="15" size="4" inputmode="numeric"></label>
+      <input type="hidden" name="name" value="refresh_minutes">
+      <button class="btn">Save</button>
+    </form>
+    <p class="status" id="settings-out" role="status"></p>
+  </section>
+</main>
+
+<footer class="foot">Practice copy for Day 4 · all prices, users and keys are made up · runs on this computer only</footer>
+
+<dialog id="sign-in-dialog" aria-labelledby="sign-in-title">
+  <form id="sign-in" class="sign-in">
+    <h2 id="sign-in-title">Sign in</h2>
+    <p class="muted">Practice users: <b>sari</b> (viewer) and <b>budi</b> (admin). Password: <code>practice</code></p>
+    <label>Username
+      <select name="username"><option>sari</option><option>budi</option></select>
+    </label>
+    <label>Password<input name="password" type="password" value="practice" autocomplete="current-password"></label>
+    <p class="error" id="sign-in-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" id="sign-in-cancel">Cancel</button>
+      <button class="btn">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

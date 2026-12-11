@@ -1,0 +1,16 @@
+{
+  "practice_password": "practice",
+  "users": [
+    {"username": "sari", "role": "viewer"},
+    {"username": "budi", "role": "admin"}
+  ],
+  "updated": "10:15",
+  "history_start": "2026-06-01",
+  "history_days": 30,
+  "prices": [
+    {"symbol": "BBCA", "name": "Bank Central Asia", "price": 9250, "drift": 0.002},
+    {"symbol": "BBRI", "name": "Bank Rakyat Indonesia", "price": 4630, "drift": -0.003},
+    {"symbol": "TLKM", "name": "Telkom Indonesia", "price": 2840, "drift": 0.001}
+  ],
+  "settings": {"refresh_minutes": 15, "max_watchlist": 10}
+}
